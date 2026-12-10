@@ -96,7 +96,7 @@ PreviewおよびStableストリームの最新のNaninovelリリースは、Nani
 リポジトリへのアクセス権を取得したら、UnityのPackage Manager経由で `https://github.com/naninovel/upm.git#X.X` をGitパッケージとして追加します。ここで `X.X` はインストールするリリースバージョンです。例：
 
 ```
-https://github.com/naninovel/upm.git#1.22
+https://github.com/naninovel/upm.git#1.23
 ```
 
 利用可能なすべてのリリースとそのGit URIは、[リリースページ](https://pre.naninovel.com/releases) で確認できます。

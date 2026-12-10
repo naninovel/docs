@@ -96,7 +96,7 @@ The most recent Naninovel releases across the preview and stable streams are dis
 Once you have access to the repository, add `https://github.com/naninovel/upm.git#X.X` as a Git package via Unity's Package Manager, where `X.X` is the release version you would like to install, for example:
 
 ```
-https://github.com/naninovel/upm.git#1.22
+https://github.com/naninovel/upm.git#1.23
 ```
 
 You can find all the available releases and their Git URIs on the [releases page](https://pre.naninovel.com/releases).

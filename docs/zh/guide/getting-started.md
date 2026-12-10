@@ -96,7 +96,7 @@ preview 和 stable 流中的最新 Naninovel 版本通过 Naninovel GitHub 存�
 获得存储库的访问权限后，请通过 Unity 的 Package Manager 将 `https://github.com/naninovel/upm.git#X.X` 添加为 Git 包，其中 `X.X` 是您想要安装的发布版本，例如：
 
 ```
-https://github.com/naninovel/upm.git#1.22
+https://github.com/naninovel/upm.git#1.23
 ```
 
 您可以在 [发布页面](https://pre.naninovel.com/releases) 上找到所有可用的版本及其 Git URI。
