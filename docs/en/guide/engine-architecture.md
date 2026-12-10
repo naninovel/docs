@@ -1,10 +1,10 @@
 # Engine Architecture
 
-The engine is designed with the following principles in mind: **scene independence** and **service-orientation**.
+The engine is designed with the following principles in mind: **scene independence** and **service orientation**.
 
-## Scene Independent
+## Scene-Independent
 
-While Unity design promotes using scenes and prefabs composition, it's not very practical when developing visual novels. Naninovel systems are either not directly bound to a [MonoBehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html) or attached to a [persistent](https://docs.unity3d.com/ScriptReference/Object.DontDestroyOnLoad.html) root [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html).
+While Unity's design promotes using scenes and prefab composition, it's not very practical when developing visual novels. Naninovel systems are either not directly bound to a [MonoBehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html) or attached to a [persistent](https://docs.unity3d.com/ScriptReference/Object.DontDestroyOnLoad.html) root [GameObject](https://docs.unity3d.com/ScriptReference/GameObject.html).
 
 ![](https://i.gyazo.com/6802b8c4bce20ca158bb757d12ef6c1a.png)
 
@@ -20,14 +20,15 @@ If the scene-independent design doesn't work for your project, disable the `Scen
 
 ## Service-Oriented
 
-Most of the engine features are implemented via engine services. An engine service is an implementation of the `IEngineService` interface that handles a specific job, such as executing scenario scripts, managing actors, or saving and loading the game state.
+Most of the engine features are implemented via engine services. An engine service is an implementation of the `IEngineService` interface that handles a specific job, such as executing scenario scripts, managing actors or saving and loading the game state.
 
 If you need to interact with an engine system, you will usually use an engine service. You can get a reference to a service using the static method `Engine.GetService<TService>()`, where `TService` is the interface type of the service you want; for example, to get an `IScriptPlayer` service:
 
-```csharp
+```cs
 var player = Engine.GetService<IScriptPlayer>();
-player.Stop();
+player.MainTrack.Stop();
 ```
+
 You can find a list of all currently available engine services and information on how to override or add custom ones in the [engine services guide](/guide/engine-services).
 
 ## High-Level Concept

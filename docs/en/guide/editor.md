@@ -6,11 +6,11 @@ Naninovel has its own standalone app that you can use to author scenario scripts
 
 ## Sandbox Mode
 
-Sandbox mode is completely independent of the Unity editor. It provides tools to author the scenario and preview (play) the game right in the browser, using the latest engine specs, available commands, and runtime features. Under the hood, it produces standard `.nani` text files, which you can seamlessly reuse in Unity or edit directly with [VS Code](/guide/ide-extension).
+Sandbox mode is completely independent of the Unity Editor. It provides tools to author the scenario and preview (play) the game right in the browser, using the latest engine specs, available commands and runtime features. Under the hood, it produces standard `.nani` text files, which you can seamlessly reuse in Unity or edit directly with [VS Code](/guide/ide-extension).
 
 Main use cases for sandbox mode:
 
-- Try Naninovel's scripting system and runtime features before purchasing;
+- Try Naninovel's scripting system and runtime features before purchasing.
 - Draft the scenario using generated assets before starting development in Unity.
 
 Navigate to [naninovel.com/editor](https://naninovel.com/editor) and start using the app right inside your web browser. Optionally, accept the browser prompt to install the app as a [PWA](https://en.wikipedia.org/wiki/Progressive_web_app), so that it has its own dedicated icon on the taskbar and runs in a native OS window, like a regular desktop app.
@@ -19,13 +19,13 @@ Navigate to [naninovel.com/editor](https://naninovel.com/editor) and start using
 
 ### Placeholder Assets
 
-When drafting the story, it may be useful to use temporary versions of the media assets, such as audio clips, backgrounds, and character textures. At the same time, it's helpful to keep track of which asset is currently active while previewing the scenario.
+When drafting the story, it may be useful to use temporary versions of the media assets, such as audio clips, backgrounds and character textures. At the same time, it's helpful to keep track of which asset is currently active while previewing the scenario.
 
 Sandbox mode allows creating placeholder assets, where you describe the asset traits, and the editor generates distinguishable previews to be displayed when the asset is used.
 
 ![](https://i.gyazo.com/fd6765bfc35024769871e4d9b1372b62.png)
 
-To create a placeholder asset, right-click under either the `Backgrounds`, `Characters`, or `Audio` directories in the [file browser](/guide/editor#file-browser) and select the option to add the associated asset.
+To create a placeholder asset, right-click under the "Backgrounds", "Characters" or "Audio" directories in the [file browser](/guide/editor#file-browser) and select the option to add the associated asset.
 
 You can then select the created asset to inspect and edit available traits.
 
@@ -39,25 +39,21 @@ The assets are instantly displayed in the game preview when selected.
 
 ## Embedded Mode
 
-Story Editor is fully integrated with the Unity Editor and can be started by either inspecting a scenario script asset or via the `Naninovel -> Story Editor` Unity Editor menu.
+The Story Editor is fully integrated with the Unity Editor and can be started either by inspecting a scenario script asset or via the `Naninovel -> Story Editor` Unity Editor menu.
 
 ![?width=588](https://i.gyazo.com/48ad8d4c512b67df02d7ace15d5eaca5.png)
 
-Embedded mode uses the operating system's native WebView and requires an internet connection to download the editor binaries when you launch it for the first time. The binaries are cached, so a network connection won't be required for subsequent runs in the same project.
-
-::: tip
-The WebView component is maintained by the OS, but in rare cases it may be disabled or fail to update, breaking the Story Editor. To verify the WebView version on Windows, run the following in PowerShell:
+Embedded mode uses the operating system's native WebView. The OS maintains this component, but in rare cases it may be disabled or fail to update, preventing the Story Editor from working. To check the WebView version on Windows, run the following in PowerShell:
 
 ```powershell
 (Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}','HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction Ignore).pv
 ```
 
-If it prints nothing or the version is below 150, install the latest [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) and restart Unity. On macOS, update the system via `System Settings > General > Software Update`.
-:::
+If it prints nothing or the version is below 150, install the latest [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) and restart Unity.
 
 ## Workspace
 
-The editor workspace has a flexible and customizable layout. You can resize or reposition any tab by drag-dropping dividers between tabs, tab sets, or the tabs themselves. You can also maximize any tab by clicking the button at the end of the associated tab set.
+The editor workspace has a flexible and customizable layout. You can resize tabs by dragging the dividers between them and reposition them by drag-dropping tab sets or the tabs themselves. You can also maximize any tab by clicking the button at the end of the associated tab set.
 
 ![?width=469](https://i.gyazo.com/4317e0bd0d87b270feb756c55ebace62.mp4)
 
@@ -67,7 +63,7 @@ There are default layout templates to choose from, and you can add custom layout
 
 ## File Browser
 
-The file browser tab allows you to interact with the files and directories under the current project root. You can create new scenario scripts or placeholder assets (in [sandbox mode](/guide/editor#sandbox-mode)), manage, and organize files.
+The file browser tab allows you to interact with the files and directories under the current project root. You can create new scenario scripts or placeholder assets (in [sandbox mode](/guide/editor#sandbox-mode)), and manage and organize files.
 
 ![?width=280](https://i.gyazo.com/ada798d90c52c3f24d88001258e794a1.png)
 
@@ -75,11 +71,11 @@ When you rename or move scenario script files via the file browser, the editor w
 
 ## Inspector
 
-The interaction model of the Naninovel editor is similar to the Unity editor: you select an asset, such as a file in the file browser or a node in the story graph, and the associated editors are displayed in the inspector tab. This allows for a clean separation between structural and direct editing contexts, resulting in a more productive UX.
+The interaction model of the Story Editor is similar to the Unity Editor: you select an asset, such as a file in the file browser or a node in the story graph, and the associated editors are displayed in the inspector tab. This allows for a clean separation between structural and direct editing contexts, resulting in a more productive UX.
 
 ![?width=606](https://i.gyazo.com/1bf3dae6c1bb254c05580e61300d064b.png)
 
-The inspector employs a focus trap — you can use Tab and Shift+Tab to switch between the input fields and controls efficiently, without using the mouse.
+The inspector employs a focus trap — you can use `Tab` and `Shift+Tab` to switch between the input fields and controls efficiently, without using the mouse.
 
 ## Scenario Editor
 
@@ -87,11 +83,11 @@ The scenario editor is the app's main authoring tool. It's an alternative to wri
 
 ![](https://i.gyazo.com/1e38f673835584033e4a5142f9989981.png)
 
-Each scenario editor tab represents a `.nani` script, with text lines visualized as rows. You can add lines using the `+` button at the bottom of the tab, via the context menu (right-click existing content), or with the `Enter` hotkey (configurable in [settings](/guide/editor#keymap)).
+Each scenario editor tab represents a `.nani` script, with text lines visualized as rows. You can add lines using the `+` button at the bottom of the tab, via the context menu (right-click existing content) or with the `Enter` hotkey (configurable in [settings](/guide/editor#keymap)).
 
-You can reorder lines by drag-dropping, delete or duplicate lines via the context menu or with the `Backspace` and `Ctrl+D` keys.
+You can reorder lines by drag-dropping, and delete or duplicate lines via the context menu or with the `Backspace` and `Ctrl+D` keys.
 
-The changes are applied immediately and reflected in the game view in case the edited script is currently playing. To persist the changes, you need to [save](/guide/editor#dirty-save) the modified file.
+The changes are applied immediately and reflected in the game view if the edited script is currently playing. To persist the changes, you need to [save](/guide/editor#dirty-save) the modified file.
 
 While the game is running, the currently played line is highlighted with a green or yellow outline depending on whether it's waiting for input. To automatically open the currently played script and select the active line, click the dedicated button on the control panel or press `Ctrl+X`.
 
@@ -99,9 +95,9 @@ While the game is running, the currently played line is highlighted with a green
 
 ## Story Graph
 
-The story graph helps visualize, track, and organize the scenario structure, and also allows editing the scripts themselves.
+The story graph helps visualize, track and organize the scenario structure, and also allows editing the scripts themselves.
 
-By default, each node represents either a scenario script or a directory. Edges represent navigation between scripts. Conditional navigations (e.g., [@goto] under [@choice] or [@if]) appear as dashed edges, with conditions listed on the associated ports.
+By default, each node represents either a scenario script or a directory. Edges represent navigation between scripts. Conditional navigations (eg, [@goto] under [@choice] or [@if]) appear as dashed edges, with conditions listed on the associated ports.
 
 ![](https://i.gyazo.com/046b9f276e63914d4cdd8663f649d1e0.png)
 
@@ -143,15 +139,15 @@ You can customize both the editor and project via the settings tab, which has tw
 
 ### User Settings
 
-User settings are stored in the directory you picked during the first-time setup in sandbox mode or under Unity's persistent directory in the embedded mode. They're not shared with the project and apply to all projects on the device. This includes preferences like the editor color scheme, keymap, and UI element visibility.
+User settings are stored in the directory you picked during the first-time setup in sandbox mode or under Unity's persistent directory in embedded mode. They're not shared with the project and apply to all projects on the device. This includes preferences like the editor color scheme, keymap and UI element visibility.
 
 ### Project Settings
 
-Project settings are user-agnostic, stored under the project directory, and shared with all users working on the project. These include project-specific properties like the project title.
+Project settings are user-agnostic, stored under the project directory and shared with all users working on the project. These include project-specific properties like the project title.
 
 ### Keymap
 
-The keymap is part of the user settings and lets you configure key bindings for various editor features, such as appending lines, duplicating nodes, entering play mode, etc.
+The keymap is part of the user settings and lets you configure key bindings for various editor features, such as appending lines, duplicating nodes, entering Play mode, etc.
 
 To bind a key, find the desired action and enter the key code. Modifiers can be prepended using `+`. Refer to the [MDN reference](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values) for valid key codes and modifiers.
 

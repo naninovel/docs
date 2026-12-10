@@ -1,3 +1,6 @@
+// Scans all headers mapping English anchors to their localized versions
+// handling NFD normalization and .html links; notifies when invalid link anchor is found.
+
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";

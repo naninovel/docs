@@ -2,13 +2,13 @@
 
 The managed text feature allows managing (replacing) various text elements used throughout Naninovel, such as in-game UI strings and characters' display names, via localizable documents.
 
-To generate the managed text documents, use the managed text tool accessible via `Naninovel -> Tools -> Managed Text` editor context menu.
+To generate the managed text documents, use the managed text tool accessible via the `Naninovel -> Tools -> Managed Text` editor menu.
 
 ![Managed Text Tool](https://i.gyazo.com/200680de85848f04a2eb51b063295c51.png)
 
-Using the "Select" button, choose the path to store the managed text documents (should be `Resources/Naninovel/Text` by default) and press "Generate" to create the documents.
+Using the "Select" button, choose the path to store the managed text documents (should be `Resources/Naninovel/Text` by default) and press "Generate Managed Text Documents" to create the documents.
 
-You can also create a custom managed text document using `Create -> Naninovel -> Managed Text` asset context menu.
+You can also create a custom managed text document using the `Create -> Naninovel -> Managed Text` asset context menu.
 
 Each line in a managed text document is an entry in the following format: *Path*: *Value*, where *Path* is the path to the text variable and *Value* is the value of that variable. For example, here are the default contents of the "DefaultUI" document, which contains records for the built-in UI:
 
@@ -16,7 +16,7 @@ Each line in a managed text document is an entry in the following format: *Path*
 
 You can edit the values and the changes will be applied on the next run.
 
-Enabling the `Delete Unused` option will remove records in the managed text documents that are not directly referenced either via `ManagedTextProvider` components or via `ManagedText` attributes in the source code (more on that below).
+When the documents already exist, the tool keeps their current values, but removes the records it no longer generates, such as those no longer referenced via `ManagedTextProvider` components or `ManagedText` attributes in the source code (more on that below).
 
 ::: tip
 To insert a line break in a managed text value, use the `<br>` tag, which is supported by TMPro text out of the box.
@@ -24,13 +24,13 @@ To insert a line break in a managed text value, use the `<br>` tag, which is sup
 
 ## Managed Text Provider
 
-It's possible to bind an arbitrary Unity game object to a managed text record without any scripting via the `ManagedTextProvider` component; add the component to a game object, specify `Category` (the document name), `Key` (the record name inside the document) and use the `OnValueChanged` event to bind the value to a game object property.
+It's possible to bind an arbitrary Unity game object to a managed text record without any scripting via the `ManagedTextProvider` component; add the component to a game object, specify `Document` (the document name), `Key` (the record name inside the document) and use the `OnValueChanged` event to bind the value to a game object property.
 
 Below is an example of binding a managed text record stored in the "MyCustomDocument" document with key "MyCustomText" to a Unity `Text` component.
 
 ![](https://i.gyazo.com/f47a997052674341aa3133deeea1f1cf.png)
 
-When a `ManagedTextProvider` component is used in a custom UI, text printer, or choice handler, corresponding records will be automatically generated when using the managed text tool (given the resources are assigned in the configuration menu); for other cases you'll have to add the records manually.
+When a `ManagedTextProvider` component is used in a custom UI, text printer or choice handler, corresponding records will be automatically generated when using the managed text tool (given the resources are assigned in the configuration menu); for other cases you'll have to add the records manually to a separate document, because the tool removes manually added records from the documents it generates.
 
 ![](https://i.gyazo.com/cc2ad398d1ad716cca437913553eb09c.png)
 
@@ -40,15 +40,15 @@ It's also possible to bind managed text records to variables in the source code.
 
 Below is an example of using a managed text variable to localize a text label in a C# script.
 
-```csharp
+```cs
 using Naninovel;
 using UnityEngine.UI;
 
 // Inheriting from Unity's Text component so we can use it as one.
 public class CustomLabel : Text
 {
-    // Value of the "CustomLabel.LabelText" managed text record will be assigned
-    // to the below variable on engine init and updated on locale changes.
+    // Value of the "CustomLabel.LabelText" managed text record is assigned
+    // to the variable below on engine init and updated on locale changes.
     [ManagedText("foo")] // "foo" is the document name for the record.
     public static string LabelText = "bar"; // "bar" is the default value.
 
@@ -59,7 +59,7 @@ public class CustomLabel : Text
         text = LabelText; // Assign current record value to the label.
 
         var l10n = Engine.GetService<ILocalizationManager>();
-        // Update the label when the user changes the locale at runtime.
+        // Update the label when the player changes the locale at runtime.
         l10n.OnLocaleChanged += _ => text = LabelText;
     }
 }
@@ -67,23 +67,23 @@ public class CustomLabel : Text
 
 ## Script Text
 
-You can reference managed text values directly from scenario scripts. This is useful when you want script expressions to use localizable text.
+You can reference managed text values directly from scenario scripts. This is useful when you want scenario expressions to use localizable text.
 
-Create a managed text document named `Script` and add records using keys with `T_` or `t_` prefix. Given the following records in the `Script` managed text document:
+Create a managed text document named `Script` and add records. Given the following records in the `Script` managed text document:
 
 ```
-T_Greeting1: Hey!
-T_Greeting2: Hello!
-T_Greeting3: Hi!
+Greeting1: Hey!
+Greeting2: Hello!
+Greeting3: Hi!
 ```
 
-—you can reference the values with:
+— you can reference the values with:
 
 ```nani
-@print {Random(T_Greeting1,T_Greeting2,T_Greeting3)}
+@print { random(Greeting1, Greeting2, Greeting3) }
 ```
 
-The `Script` managed text document can be localized in the same way as other documents; when the user selects another locale, the text will automatically be referenced from the corresponding localized document.
+The `Script` managed text document can be localized in the same way as other documents; when the player selects another locale, the text will automatically be referenced from the corresponding localized document.
 
 ## Localization
 
@@ -93,7 +93,7 @@ Managed text localization follows a similar workflow to scenario scripts:
 2. Run the localization utility in a locale folder (`Resources/Naninovel/Localization/{Locale}`, where `{Locale}` is the target locale tag).
 3. Localization documents for the source managed text documents will appear in the corresponding locale folder. Use them to add or edit translations.
 
-To update the managed text documents and their corresponding localization counterparts, first run the generate managed text utility in the `Resources/Naninovel/Text` folder, and then the localization utility in `Resources/Naninovel/Localization/{Locale}`. Both utilities will attempt to preserve any existing modifications (managed text records and their translations) by default, so you won't have to re-write everything on each update.
+To update the managed text documents and their corresponding localization counterparts, first run the managed text generation utility in the `Resources/Naninovel/Text` folder, and then the localization utility in `Resources/Naninovel/Localization/{Locale}`. Both utilities will attempt to preserve any existing modifications (managed text records and their translations) by default, so you won't have to rewrite everything on each update.
 
 See [Localization](/guide/localization) for more info on how to use the localization utility.
 
@@ -103,7 +103,7 @@ Find an example localization setup (including managed text) in the [localization
 
 ## Custom Documents
 
-You can create any number of managed text documents for your custom needs and use them in C# while the engine is initialized. These custom documents function the same way as the built-in types discussed above: you can access them in both C# and scenario scripts, retrieve records via the `ManagedTextProvider` component, auto-generate localization documents, and more.
+You can create any number of managed text documents for your custom needs and use them in C# while the engine is initialized. These custom documents function the same way as the built-in types discussed above: you can access them in both C# and scenario scripts, retrieve records via the `ManagedTextProvider` component, auto-generate localization documents and more.
 
 Create a new custom managed text document via the `Create -> Naninovel -> Managed Text` asset context menu under a `Resources/Naninovel/Text` folder (or expose it via the resource provider of your choice). The document will then be accessible via the `ITextManager` engine service in C#. Below is an example of accessing a record from a custom document named `Custom` with the content `Foo: Bar`.
 

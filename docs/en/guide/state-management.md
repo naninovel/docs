@@ -6,21 +6,21 @@ All persistent data generated and used by Naninovel at runtime is divided into t
 - Global state
 - User settings
 
-The data is serialized to JSON format and stored as either binary `.nson` (default) or text `.json` save slot files under a platform-specific [persistent data directory](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html). On WebGL, due to security policies in modern browsers, the serialized data is stored in the [IndexedDB](https://en.wikipedia.org/wiki/Indexed_Database_API) instead.
+The data is serialized to JSON format and stored as either binary `.nson` (default) or text `.json` save slot files under a platform-specific [persistent data directory](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html). On WebGL, due to security policies in modern browsers, the serialized data is stored in [IndexedDB](https://en.wikipedia.org/wiki/Indexed_Database_API) instead.
 
-The serialization behavior is controlled by serialization handlers independently for game saves, global state, and user settings. By default, universal serialization handlers are used. In most cases, they will use asynchronous [System.IO](https://docs.microsoft.com/en-us/dotnet/api/system.io) to read and write the slot files to the local file system. However, on some platforms (e.g., consoles) the .NET IO APIs are not available, in which case the universal handlers fallback to Unity's cross-platform [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html).
+The serialization behaviour is controlled by serialization handlers independently for game saves, global state and user settings. By default, universal serialization handlers are used. In most cases, they will use asynchronous [System.IO](https://docs.microsoft.com/en-us/dotnet/api/system.io) to read and write the slot files to the local file system. However, on some platforms (eg, consoles) the .NET IO APIs are not available, in which case the universal handlers fall back to Unity's cross-platform [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html).
 
-Serialization handlers, path to the save folder, maximum allowed number of save slots, and other related parameters can be modified via the state configuration menu.
+Serialization handlers, path to the save folder, maximum allowed number of save slots and other related parameters can be modified via the state configuration menu.
 
 ![](https://i.gyazo.com/d1e5cfd136544f2c1b74966e3fd1bb45.png)
 
 ## Game State
 
-Game state is data that varies per game save slot, describing the state of engine services and other objects in relation to player progress. Examples include: the currently played scenario script and the index of the played script command within the script, currently visible characters and their positions on scene, currently played background music track name and its volume, and so on.
+Game state is data that varies per game save slot, describing the state of engine services and other objects in relation to player progress. Examples include: the currently played scenario script and the index of the played script command within the script, currently visible characters and their positions in the scene, currently played background music track name and its volume, and so on.
 
-To save or load current game state to a specific save slot, use the `IStateManager` engine service as follows:
+To save the current game state to a specific save slot or load it from one, use the `IStateManager` engine service as follows:
 
-```csharp
+```cs
 // Get instance of a state manager.
 var stateManager = Engine.GetService<IStateManager>();
 
@@ -42,27 +42,75 @@ Some data should be persistent across game sessions. For example, the "Skip Read
 
 The global state is loaded automatically on engine initialization. You can save the global state at any time using `IStateManager`:
 
-```csharp
-await stateManager.SaveGlobalState();
+```cs
+await stateManager.SaveGlobal();
 ```
 
 ## User Settings
 
-Like global state, user settings data (display resolution, language, sound volume, etc.) is stored in a single save slot, but is treated differently by default: the generated save file is placed outside the "Saves" folder and formatted in a readable way so that users can modify the values if they wish.
+User settings, such as language, sound volume and text speed, are stored in a single save slot, similar to global state. The settings file is always saved as text `.json`, even when `Binary Save Files` is enabled, so that players can modify the values if they wish.
 
 User settings are loaded automatically on engine initialization. You can save settings at any time using `IStateManager`:
 
-```csharp
+```cs
 await stateManager.SaveSettings();
 ```
 
+## Save Files
+
+When the universal serialization handlers are used on a platform with file system access, all the state is written to the "Saves" folder under Unity's [persistent data directory](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html). For example, if the company's name is `Foo` and the game title is `Bar`, the path will be:
+
+::: code-group
+
+```text [Windows]
+C:/Users/User/AppData/LocalLow/Foo/Bar/Saves
+```
+
+```text [macOS]
+~/Library/Application Support/unity.Foo.Bar/Saves
+```
+
+```text [Linux]
+~/.config/unity3d/Foo/Bar/Saves
+```
+
+```text [iOS]
+/var/mobile/Containers/Data/Application/<guid>/Documents/Saves
+```
+
+```text [Android]
+/storage/emulated/0/Android/data/<package>/files/Saves
+```
+
+:::
+
+The folder contains the following files, where `###` is the slot number:
+
+| File                    | Default Limit | Content                             |
+|-------------------------|---------------|-------------------------------------|
+| `GameSave###.nson`      | 99            | Game state of the save slots.       |
+| `GameQuickSave###.nson` | 18            | Game state of the quick save slots. |
+| `GameAutoSave###.nson`  | 18            | Game state of the autosave slots.   |
+| `GlobalSave.nson`       | 1             | Global state.                       |
+| `Settings.json`         | 1             | User settings.                      |
+
+With the default slot limits, the folder holds at most 137 files. The size of a game state file mostly depends on `Thumbnail Resolution` in the camera configuration and `Saved Rollback Steps` in the state configuration.
+
+When `Binary Save Files` is disabled, the game and global state files have the `.json` extension instead of `.nson`. The folder name, file names and slot limits can be changed in the state configuration.
+
+In the Unity Editor, the files are stored under `.nani/Transient/Saves` of the Naninovel data folder (`Assets/NaninovelData` by default) instead.
+
+::: tip
+Cloud save services, such as [Steam Auto-Cloud](https://partner.steamgames.com/doc/features/cloud#steam_auto-cloud), should only sync the "Saves" folder; other files in the persistent data directory are local to the device. Consider limiting the sync to the `.nson` files, as `Settings.json` includes device-specific options, such as graphics quality and input bindings. Steamworks documentation has an [example](https://partner.steamgames.com/doc/features/cloud#example) of configuring the paths for a Unity game.
+:::
+
 ## Custom State
 
-You can delegate state handling of your custom objects to `IStateManager`, so they serialize to save slots with all the engine's data when the player saves and deserialize back when the game is loaded. Built-in state-related features (e.g., rollback) will also work out of the box with custom state.
+You can delegate state handling of your custom objects to `IStateManager`, so they serialize to save slots with all the engine's data when the player saves and deserialize back when the game is loaded. Built-in state-related features (eg, rollback) will also work out of the box with custom state.
 
 The following example demonstrates delegating state handling of a `MyCustomBehaviour` component.
 
-```csharp
+```cs
 using UnityEngine;
 using Naninovel;
 
@@ -71,8 +119,8 @@ public class MyCustomBehaviour : MonoBehaviour
     [System.Serializable]
     private class GameState
     {
-    	public bool MyCustomBool;
-    	public string MyCustomString;
+        public bool MyCustomBool;
+        public string MyCustomString;
     }
 
     private bool myCustomBool;
@@ -117,12 +165,12 @@ public class MyCustomBehaviour : MonoBehaviour
 }
 ```
 
-If your custom object is created after the game state is loaded, use `LastGameState` to access the last loaded state and manually invoke the deserialize method:
+If your custom object is created after the game state is loaded, use `IStateManager.Game` to access the last loaded state and manually invoke the deserialize method:
 
-```csharp
+```cs
 private async void Start ()
 {
-    if (stateManager.LastGameState is { } state)
+    if (stateManager.Game is { } state)
         await DeserializeState(state);
 }
 ```
@@ -131,9 +179,9 @@ private async void Start ()
 A more advanced example of using custom state with a list of custom structs to save-load game state of an inventory UI can be found in the [inventory sample](/guide/samples#inventory). Specifically, de-/serialization of the custom state is implemented in `Scripts/Runtime/Inventory/UI/InventoryUI.cs`.
 :::
 
-You can also access global and settings state of the engine to store custom data with them. Unlike game state, which is specific to game sessions and requires subscribing to save/load events, global and settings state objects are singletons and can be directly accessed via properties of the state manager.
+You can also access global and settings state of the engine to store custom data with them. Unlike game state, which is specific to game sessions and requires subscribing to save-load events, global and settings state objects are singletons and can be directly accessed via properties of the state manager.
 
-```csharp
+```cs
 [System.Serializable]
 class MySettings
 {
@@ -148,20 +196,20 @@ class MyGlobal
 
 MySettings MySettings
 {
-    get => stateManager.SettingsState.GetState<MySettings>();
-    set => stateManager.SettingsState.SetState<MySettings>(value);
+    get => stateManager.Settings.GetState<MySettings>();
+    set => stateManager.Settings.SetState<MySettings>(value);
 }
 
 MyGlobal MyGlobal
 {
-    get => stateManager.GlobalState.GetState<MyGlobal>();
-    set => stateManager.GlobalState.SetState<MyGlobal>(value);
+    get => stateManager.Global.GetState<MyGlobal>();
+    set => stateManager.Global.SetState<MyGlobal>(value);
 }
 ```
 
-State objects are indexed by type. In some cases you may have multiple object instances of the same type each with their own state. Both `GetState` and `SetState` methods allow providing an optional `instanceId` argument to discriminate such objects, e.g.:
+State objects are indexed by type. In some cases you may have multiple object instances of the same type, each with their own state. Both `GetState` and `SetState` methods allow providing an optional `instanceId` argument to discriminate such objects, eg:
 
-```csharp
+```cs
 [System.Serializable]
 class MonsterState
 {
@@ -176,13 +224,13 @@ var monster2 = stateMap.GetState<MonsterState>("2");
 
 By default, when universal serialization handlers are selected, the engine state (game saves, global state, settings) is serialized via asynchronous [System.IO](https://docs.microsoft.com/en-us/dotnet/api/system.io) or with Unity's cross-platform [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html) as a fallback for some platforms. To customize the serialization scenario, use custom handlers.
 
-To add a custom handler, implement `ISaveSlotManager<GameStateMap>`, `ISaveSlotManager<GlobalStateMap>`, and `ISaveSlotManager<SettingsStateMap>` interfaces for the game save slots, global state, and settings respectively (each should have its own implementing class).
+To add a custom handler, implement the `ISaveSlotManager<GameStateMap>`, `ISaveSlotManager<GlobalStateMap>` and `ISaveSlotManager<SettingsStateMap>` interfaces for the game save slots, global state and settings, respectively (each should have its own implementing class).
 
-Implementations are expected to have a public constructor with `StateConfiguration` and `string` arguments, where the first is the state configuration object and second is the path to the saves folder; you can ignore the arguments in your custom implementation if desired.
+Implementations are expected to have a public constructor with `StateConfiguration` and `string` arguments, where the first is the state configuration object and the second is the path to the saves folder; you can ignore the arguments in your custom implementation if desired.
 
 Below is an example of a custom settings serialization handler that only logs when any of its methods are invoked.
 
-```csharp
+```cs
 using Naninovel;
 using System;
 using UnityEngine;

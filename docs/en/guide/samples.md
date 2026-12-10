@@ -1,10 +1,10 @@
-﻿# Samples
+# Samples
 
-While the Naninovel package already includes a couple of [essential samples](/guide/getting-started#demo-samples) to help you get started with Visual Novel and Dialogue Mode scenarios, an additional collection of specialized samples is provided to demonstrate common development use cases. Read on for instructions on how to access these samples and brief descriptions of each.
+While the Naninovel package already includes a couple of [demo samples](/guide/getting-started#demo-samples) to help you get started with Visual Novel and Dialogue Mode scenarios, an additional collection of specialized samples is provided to demonstrate common development use cases. Read on for instructions on how to access these samples and brief descriptions of each.
 
 ## Accessing Samples
 
-Download the advanced samples project from the [release archive](https://account.naninovel.com/download).
+Download the advanced samples project from the [download archive](https://account.naninovel.com/download).
 
 Unzip the downloaded directory and open it in the Unity Editor. Once the project is loaded, open the `Assets/Scenes/Main.unity` scene and enter Play mode. You'll see the title screen of our [demo project](https://naninovel.com/demo). You can either start the demo or click the "SAMPLES" button to navigate the available samples, which are outlined below.
 
@@ -14,53 +14,45 @@ Unzip the downloaded directory and open it in the Unity Editor. Once the project
 
 This sample shows how to manually register Naninovel resources with the [addressable provider](/guide/resource-providers#addressable) (without using resource editor menus) and serve the assets from a remote host.
 
-Notice that while most of the resources in the sample project are not assigned in the resource manager menus:
+Notice that while most of the resources in the sample project are not assigned in the resources manager menus:
 
 ![](https://i.gyazo.com/8c1b37362bf58d26f18e4e61ffe2957c.png)
 
-—they are still accessible in scenario scripts in the same way:
+— they are still accessible in scenario scripts in the same way:
 
 ```nani
 @back Snow
 ```
 
-That works because the assets are assigned a Naninovel resource address and label:
+That works because the assets are assigned a Naninovel resource address:
 
 ![](https://i.gyazo.com/81e59da9ba85c90f3d59b84573f7facf.png)
 
 ## Perspective Scene
 
-This sample shows a generic background filled with multiple animated environment sprites, camera rendering in perspective mode, and a bokeh (depth-of-field) effect. The background is stored in the `Content/Backgrounds/Perspective` directory.
+This sample shows a generic background filled with multiple animated environment sprites, camera rendering in perspective mode and a bokeh (depth-of-field) effect. The background is stored in the `Content/Backgrounds/Perspective` directory.
 
 ![](https://i.gyazo.com/610d2cafe5fbe42aba7adb9ac71720d1.mp4)
 
 ## Compiler Localization
 
-To activate compiler localization in the sample project, assign the `Profiles/Naninovel/CompilerRU` asset to the `Compiler Localization` field in the Scripts configuration. Then restart the Unity Editor and the VS Code extension. Now you can open the project with VS Code and run the `Compiler Localization` sample scenario.
+To activate compiler localization in the sample project, assign the `Settings/Naninovel/CompilerRu` asset to the `Compiler Localization` field in the scripts configuration menu. Then restart the Unity Editor and the VS Code extension. Now you can open the project with VS Code and run the `Compiler Localization` sample scenario.
 
 ![](https://i.gyazo.com/fde9998597ffedb8a025401bb2f71ce9.png)
 
 ## E2E
 
-The `E2E Tests` sample shows how to set up an [automated end-to-end tests](/guide/automated-testing) suite and use most of the available APIs.
+The `E2E Tests` sample shows how to set up an [automated end-to-end test](/guide/automated-testing) suite and use most of the available APIs.
 
-The test scripts are stored under the `Scripts/E2E` folder. Note the `.asmdef` file placed in the folder: it's required to compile the test sources under the Unity test environment. Also note the `testables` entry in the `Packages/manifest.json` file, which exposes the tests assembly to Unity's test runner.
+The test scripts are stored under the `Scripts/E2E` folder. Note the `.asmdef` file placed in the folder: it's required to compile the test sources under the Unity test environment. Also note the `testables` entry in the `Packages/manifest.json` file, which exposes the test assembly to Unity's test runner.
 
 ![](https://i.gyazo.com/92e7eaf5725f098d6d12c83a2b7eb219.png)
 
 ## Generic Actor
 
-Find `Content/Backgrounds/Beach`, `Content/Backgrounds/Perspective` [generic backgrounds](/guide/backgrounds#generic-backgrounds) and `Content/Characters/Kohaku/K3D` [generic character](/guide/characters#generic-characters) showing how to set up and use the generic actor implementation with 3D models and animations authored with Unity's Animator.
+Find the `Content/Backgrounds/Beach` and `Content/Backgrounds/Perspective` [generic backgrounds](/guide/backgrounds#generic-backgrounds) and the `Content/Characters/Kohaku/K3D` [generic character](/guide/characters#generic-characters) showing how to set up and use the generic actor implementation with 3D models and animations authored with Unity's Animator.
 
 ![](https://i.gyazo.com/009900b179f3130f45824e22094e7884.gif)
-
-## Input Rebind
-
-Documentation: [Input Processing](/guide/input-processing#customizing-inputs)
-
-An example input-rebinding UI that allows the player to change default controls can be found in the `Content/UI/InputRebind` folder. It's based on the "Rebind UI" sample bundled with the Input System package; find more info in the [Unity documentation](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.1/manual/ActionBindings.html#interactive-rebinding).
-
-![](https://i.gyazo.com/eba8d2ce2dabfbe41cc0df238ad8ad99.png)
 
 ## Dialogue Mode
 
@@ -78,13 +70,13 @@ While an inventory system is out of scope for visual novels, we received many re
 The inventory is not a standalone product or part of Naninovel. Use it to learn how to extend and customize the engine, but don't expect it to be a production-ready solution for inventory systems. If you're looking for one, [check the Asset Store](https://assetstore.unity.com/?q=inventory) or create a custom one from scratch.
 :::
 
-This example project shows how to make a custom inventory UI with grid layout, pagination, and a drag-and-drop window; add a custom engine service and related configuration menu; add input bindings; use state outsourcing; and author custom scenario commands and expression functions.
+This example project shows how to make a custom inventory UI with a grid layout, pagination and a drag-and-drop window; add a custom engine service and related configuration menu; add input bindings; use state outsourcing; and author custom scenario commands and expression queries.
 
 ![](https://i.gyazo.com/86c577f007daf4ec5d79c0e91db7bc10.mp4)
 
 To create a pre-made inventory UI from a template, use the `Create -> Naninovel -> Inventory -> Inventory UI` asset context menu. Then add the prefab to the Naninovel UI resources via `Naninovel -> Resources -> UI` in the editor. Once added, the UI can be shown/hidden like all other UIs with the [@showUI] and [@hideUI] commands.
 
-The Inventory UI component has a `Capacity` property where you can change the number of slots in the inventory. The slot grid is configured (slot number and layout, slots per page, etc.) via the `Content/InventoryGrid` GameObject. Window drag-and-drop behavior can be configured (or disabled) via the `Drag Drop` component attached to the `Content` GameObject.
+The Inventory UI component has a `Capacity` property where you can change the number of slots in the inventory. The slot grid is configured (slot number and layout, slots per page, etc) via the `Content/InventoryGrid` game object. Window drag-and-drop behaviour can be configured (or disabled) via the `Drag Drop` component attached to the `Content` game object.
 
 Inventory item prefabs can be created with the `Create -> Naninovel -> Inventory -> Inventory Item` asset context menu. The item prefabs will then need to be assigned as inventory resources via `Naninovel -> Resources -> Inventory` in the editor.
 
@@ -92,15 +84,15 @@ Inventory item prefabs can be created with the `Create -> Naninovel -> Inventory
 
 If you have many items and it's inconvenient to assign them via the editor menus, you can drop them in the `Resources/Naninovel/Inventory` folder and they'll automatically be exposed to the engine. You can additionally organize them with subfolders; in this case use forward slashes (`/`) when referencing them in scenario scripts. For example, an item stored as `Resources/Naninovel/Inventory/Armor/FullPlate.prefab` can be referenced in scripts as `Armor/FullPlate`.
 
-It's also possible to use the [Addressable Asset System](/guide/resource-providers#addressable) to manually expose the resources. To expose an asset, assign an address equal to the path you'd use via the method described above, but omit the `Resources/` part. For example, to expose a `FullPlate.prefab` item, assign the prefab the address `Naninovel/Inventory/FullPlate`. Be aware that the Addressable provider is not used in the Editor by default; you can enable it by turning on the `Enable Addressable In Editor` property in the resource provider configuration menu.
+It's also possible to use the [Addressable Asset System](/guide/resource-providers#addressable) to manually expose the resources. To expose an asset, assign an address equal to the path you'd use via the method described above, but omit the `Resources/` part. For example, to expose a `FullPlate.prefab` item, assign the prefab the address `Naninovel/Inventory/FullPlate`. Be aware that while in the editor, a special "Editor" resource provider is always used first; the addressable provider is only tried for the resources that are not assigned via the editor menus.
 
-Each item has a `Stack Count Limit` property to limit how many items of this type can be stacked in a single inventory slot, and an `On Item Used` Unity event, which is invoked when the item is used (either via the `@useItem` command or when the user clicks on the item in the inventory). Below is an example of how to set up the event with a `Play Script` component to remove the item once it is used, spawn a glitch special effect, and print a text message.
+Each item has a `Stack Count Limit` property to limit how many items of this type can be stacked in a single inventory slot, and an `On Item Used` Unity event, which is invoked when the item is used (either via the `@useItem` command or when the player clicks on the item in the inventory). Below is an example of how to set up the event with a `Play Script` component to remove the item once it is used, spawn a glitch special effect and print a text message.
 
 ![](https://i.gyazo.com/010a9ba35db607ba46d78eda3513f678.png)
 
-You can add items to the inventory using the `@addItem` command and remove them with `@removeItem` (or `@removeItemAt`, `@removeAllItems`). Item IDs are equal to the item prefab names. Inventory slot IDs are equal to the grid slot indexes (e.g., the first slot is 0, the second is 1, etc.).
+You can add items to the inventory using the `@addItem` command and remove them with `@removeItem` (or `@removeItemAt`, `@removeAllItems`). Item IDs are equal to the item prefab names. Inventory slot IDs are equal to the grid slot indexes (eg, the first slot is 0, the second is 1, etc).
 
-`itemExist()` and `itemCount()` custom [expression functions](/guide/script-expressions#expression-functions) to check whether an item exists in inventory and to get the number of existing items are also available for convenience.
+For convenience, the `itemExist()` and `itemCount()` custom [expression queries](/guide/expressions#expression-queries) are also available: the former checks whether an item exists in the inventory, while the latter returns the number of existing items.
 
 Below is a script from the example project:
 
@@ -118,13 +110,13 @@ Select an action.[>]
 # Adventure
 
 @if itemExist("Sword")
-	@set monstersSlayed={ itemExist("Armor") ? random(3,5) : 2 }
-	@addItem Food amount:{monstersSlayed}
-	You've encountered and slayed {monstersSlayed} monsters with your sword.
-	@goto #Start
+    @set monstersSlayed={ itemExist("Armor") ? random(3,5) : 2 }
+    @addItem Food amount:{monstersSlayed}
+    You've encountered and slain {monstersSlayed} monsters with your sword.
+    @goto #Start
 @else
-	But you don't have a weapon! You've been beaten by the monsters.
-	@goto #Start
+    But you don't have a weapon! You've been beaten by the monsters.
+    @goto #Start
 ```
 
 ## Live2D
@@ -135,26 +127,26 @@ The sample demonstrates using Live2D characters with Naninovel. Find them in the
 
 ## Localization
 
- - The generated localization documents are stored in the `Profiles/Naninovel/Resources/Naninovel/Localization` directory.
- - The generated sheets are stored in the `Sheets` directory under the samples project root.
- - The localization-specific font is stored in `Profiles/Naninovel/Resources/Naninovel/Fonts`.
+- The generated localization documents are stored in the `Content/Localization` directory.
+- The generated sheets are stored in the "Sheets" directory under the samples project root.
+- The localization-specific font is stored in `Content/Fonts`.
 
-Folders selected for localization tool:
+Folders selected for the localization tool:
 
-| Folder                 | Path                                                       |
-|------------------------|------------------------------------------------------------|
-| Script Folder (input)  | Assets/Scripts/Scenario                                    |
-| Text Folder (input)    | Assets/Profiles/Naninovel/Resources/Naninovel/Text         |
-| Locale Folder (output) | Assets/Profiles/Naninovel/Resources/Naninovel/Localization |
+| Folder                 | Path                        |
+|------------------------|-----------------------------|
+| Script Folder (input)  | Assets/Scripts/Scenario     |
+| Text Folder (input)    | Assets/Content/Text         |
+| Locale Folder (output) | Assets/Content/Localization |
 
-Folders selected for spreadsheet tool:
+Folders selected for the spreadsheet tool:
 
-| Folder                    | Path                                                       |
-|---------------------------|------------------------------------------------------------|
-| Input Scripts Folder      | Assets/Scripts/Scenario                                    |
-| Input Text Folder         | Assets/Profiles/Naninovel/Resources/Naninovel/Text         |
-| Input Localization Folder | Assets/Profiles/Naninovel/Resources/Naninovel/Localization |
-| Output Folder             | Sheets                                                     |
+| Folder                    | Path                        |
+|---------------------------|-----------------------------|
+| Input Scripts Folder      | Assets/Scripts/Scenario     |
+| Input Text Folder         | Assets/Content/Text         |
+| Input Localization Folder | Assets/Content/Localization |
+| Output Folder             | Sheets                      |
 
 ![](https://i.gyazo.com/97d232751dd7e97bc828f3521f1d2066.mp4)
 
@@ -172,7 +164,7 @@ The buttons' click and hover events are handled by Naninovel's [Play Script](/gu
 
 ![](https://i.gyazo.com/a64ee9beee378c687d0d8093334f4ef7.png)
 
-The availability of the locations is controlled with [Variable Events](https://naninovel.com/guide/custom-variables.html#variable-events) components attached to the buttons.
+The availability of the locations is controlled with [Variable Events](/guide/variables#variable-events) components attached to the buttons.
 
 ## RTL
 
@@ -182,7 +174,7 @@ The RTL printer is stored at `Content/Printers/RTL`.
 
 ## Actor Shader
 
-The example shows how to create and use a texture shader for adding custom transition effects and a sprite shader with lighting and self-illumination support; the latter is used to simulate time of day for a background actor.
+The example shows how to create and use a texture shader for adding custom transition effects and a sprite shader with lighting and self-illumination support; the latter is used to simulate the time of day for a background actor.
 
 ![](https://i.gyazo.com/a9d7fb29d5e076245ac515d673cc155e.mp4)
 
@@ -194,11 +186,11 @@ Time of day is controlled with `Scripts/Runtime/Shader/TimeOfDay.cs`, which allo
 
 ![](https://i.gyazo.com/b58cb70a522b9085cedb796249557df5.png)
 
-The component API is exposed to scenario scripts via the `Scripts/Runtime/Shader/SetHour.cs` custom command, which allows setting the hour with the `@hour` command, e.g.:
+The component API is exposed to scenario scripts via the `Scripts/Runtime/Shader/SetHour.cs` custom command, which allows setting the hour with the `@hour` command, eg:
 
 ```nani
 ; Set current hour to 18:00 (6:00 PM) over 3 seconds.
-@hour 18 duration:3
+@hour 18 time:3
 ```
 
 ## Spine
@@ -247,7 +239,7 @@ All the sample UIs are stored in `Content/UI`.
 
 ## Layered Actor
 
-Find the layered character at the `Content/Characters/Miho` directory and the layered background set up in camera rendering mode at `Content/Backgrounds/Particles`.
+Find the layered character in the `Content/Characters/Miho` directory and the layered background set up in camera rendering mode at `Content/Backgrounds/Particles`.
 
 ## Diced Actor
 
@@ -269,7 +261,7 @@ Find a demo with all the available transition effects applied in sequence in the
 
 The voice clips for EN and JA locales are stored under `Content/Audio/Voice`.
 
-Enter the "AUTO VOICING" sample and try switching the voice language in game settings.
+Enter the "Auto Voicing" sample and try switching the voice language in the game settings.
 
 ## Music Intro
 
@@ -281,11 +273,11 @@ A demo of the background matching feature, showing how backgrounds with differen
 
 ## Visual Scripting
 
-[Visual Scripting](https://docs.unity3d.com/Packages/com.unity.visualscripting@latest) (previously known as Bolt) is a built-in package bundled by default with Unity 2021.2 and newer. It enables you to create logic for games or applications with unit-based graphs that both programmers and non-programmers can use without writing code.
+[Visual Scripting](https://docs.unity3d.com/Packages/com.unity.visualscripting@latest) (previously known as Bolt) is a built-in package bundled by default with Unity. It enables you to create logic for games or applications with unit-based graphs that both programmers and non-programmers can use without writing code.
 
 ![](https://i.gyazo.com/ab7c9d92b32810b030aba24b4bd95405.jpg)
 
-First, make sure you're using a compatible Unity version (2021.2 or newer) and that the `Visual Scripting` package is installed in the Package Manager.
+First, make sure the `Visual Scripting` package is installed in the Package Manager.
 
 ![](https://i.gyazo.com/885ebb9808b369c30dfcaab19b0cee2f.png)
 
@@ -293,11 +285,11 @@ Add the `Elringus.Naninovel.Runtime` library to the `Node Library` list found in
 
 ![](https://i.gyazo.com/38afd2ea477fcf0921114e3847de6c85.png)
 
-Visual Scripting doesn't automatically expose all available types from libraries, so add the required Naninovel types to the `Type Options` list in the same settings menu. In the example below we added `Engine`, `Script Player Interface`, and `Script Player Extensions`, but you'll probably need more types, such as the other [engine service interfaces](/guide/engine-services), configurations, etc.
+Visual Scripting doesn't automatically expose all available types from libraries, so add the required Naninovel types to the `Type Options` list in the same settings menu. In the example below we added `Engine`, `Script Player Interface` and `Script Player Extensions`, but you'll probably need more types, such as the other [engine service interfaces](/guide/engine-services), configurations, etc.
 
 ![](https://i.gyazo.com/9afdeb12c0ff63ce942d04b21f737217.png)
 
-Don't forget to regenerate units after adding the libraries and types to apply the changes.
+Remember to regenerate units after adding the libraries and types to apply the changes.
 
 ![](https://i.gyazo.com/26c7bee4798b690c4eb362ec39746dc7.png)
 
@@ -305,9 +297,9 @@ When the Naninovel library and types are added in the Visual Scripting settings,
 
 ![](https://i.gyazo.com/63a832f10fa3f5e4429e98da50ae8dd0.png)
 
-If you wish to send an event from a scenario script to a visual scripting graph or state machine, below is an example of a [custom command](/guide/custom-commands) that will attempt to find a GameObject with the provided name and send an event with the specified name and arguments:
+If you wish to send an event from a scenario script to a visual scripting graph or state machine, below is an example of a [custom command](/guide/custom-commands) that will attempt to find a game object with the provided name and send an event with the specified name and arguments:
 
-```csharp
+```cs
 [Serializable, Alias("bolt")]
 public class BroadcastBoltEvent : Command
 {
@@ -334,13 +326,13 @@ public class BroadcastBoltEvent : Command
 }
 ```
 
-Just copy-paste the contents to a new C# script stored anywhere inside the project's Assets directory and the command will automatically become available and can be used as follows:
+Just copy-paste the contents to a new C# script stored anywhere inside the project's Assets directory, and the command will automatically become available and can be used as follows:
 
 ```nani
-; Send "MyEvent" to "ExampleEvent" game object with the provided args
+; Send "MyEvent" to the "ExampleEvent" game object with the provided args
 @bolt object:ExampleEvent name:MyEvent args:ExampleMessage,Script002
 ```
 
-Below is an example graph that, when attached to an `ExampleEvent` GameObject, will print the message and start playing the specified script.
+Below is an example graph that, when attached to an `ExampleEvent` game object, will print the message and start playing the specified script.
 
 ![](https://i.gyazo.com/e2aef7f19cf013f4d476d32aac036f54.png)

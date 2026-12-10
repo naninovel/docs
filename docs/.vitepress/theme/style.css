@@ -237,13 +237,12 @@ table > tfoot:not(:last-child) {
 
 :root {
     --vp-code-color: #476582;
-    /*--vp-code-bg: var(--vp-c-gray-soft);*/
-    /*--vp-code-block-bg: #161618;*/
-    /*--vp-code-lang-color: rgba(235, 235, 245, 0.38);*/
+    --vp-code-block-color: #4b5871;
 }
 
 .dark body {
     --vp-code-color: #c9def1;
+    --vp-code-block-color: #acb2be;
 }
 
 .vp-doc :not(pre) > code {
@@ -511,7 +510,7 @@ abbr {
     width: 50%;
 }
 
-.command-param-nameless {
+.command-param-primary {
     text-decoration: line-through;
     border-bottom: 1px dotted #000;
     cursor: help;
@@ -521,4 +520,101 @@ abbr {
     font-weight: 600;
     border-bottom: 1px dotted #000;
     cursor: help;
+}
+
+/**
+ * Content Group (tabbed content panels via :::: group / ::: item)
+ * -------------------------------------------------------------------------- */
+
+.content-group {
+    margin-top: 16px;
+}
+
+.content-group .tabs {
+    position: relative;
+    display: flex;
+    margin-right: -24px;
+    margin-left: -24px;
+    padding: 0 12px;
+    background-color: var(--vp-code-tab-bg);
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-shadow: inset 0 -1px var(--vp-code-tab-divider);
+}
+
+.content-group .tabs input {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.content-group .tabs label {
+    position: relative;
+    display: inline-block;
+    border-bottom: 1px solid transparent;
+    padding: 0 12px;
+    line-height: 48px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--vp-code-tab-text-color);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.25s;
+}
+
+.content-group .tabs label::after {
+    position: absolute;
+    right: 8px;
+    bottom: -1px;
+    left: 8px;
+    z-index: 1;
+    height: 2px;
+    border-radius: 2px;
+    content: "";
+    background-color: transparent;
+    transition: background-color 0.25s;
+}
+
+.content-group label:hover {
+    color: var(--vp-code-tab-hover-text-color);
+}
+
+.content-group input:checked + label {
+    color: var(--vp-code-tab-active-text-color);
+}
+
+.content-group input:checked + label::after {
+    background-color: var(--vp-code-tab-active-bar-color);
+}
+
+.content-group .blocks {
+    background-color: var(--vp-code-tab-bg);
+    margin-right: -24px;
+    margin-left: -24px;
+}
+
+.content-group .blocks .block {
+    display: none;
+}
+
+.content-group .blocks .block.active {
+    display: block;
+}
+
+.content-group .blocks .block {
+    padding: 20px 24px;
+}
+
+@media (min-width: 640px) {
+    .content-group .tabs {
+        margin-right: 0;
+        margin-left: 0;
+        border-radius: 8px 8px 0 0;
+    }
+    .content-group .blocks {
+        margin-right: 0;
+        margin-left: 0;
+        border-radius: 0 0 8px 8px;
+        overflow: hidden;
+    }
 }

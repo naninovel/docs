@@ -11,6 +11,7 @@ export const en: DefaultTheme.SidebarItem[] = [
             { text: "Scenario Scripting", link: "/guide/scenario-scripting" },
             { text: "VS Code Extension", link: "/guide/ide-extension" },
             { text: "Story Editor", link: "/guide/editor" },
+            { text: "Scene Recording", link: "/guide/scene-recording" },
             { text: "Samples", link: "/guide/samples" }
         ]
     },
@@ -28,9 +29,9 @@ export const en: DefaultTheme.SidebarItem[] = [
             { text: "Choices", link: "/guide/choices" },
             { text: "GUI", link: "/guide/gui" },
             { text: "Input Processing", link: "/guide/input-processing" },
-            { text: "Unlockable Items", link: "/guide/unlockable-items" },
-            { text: "Custom Variables", link: "/guide/custom-variables" },
-            { text: "Script Expressions", link: "/guide/script-expressions" },
+            { text: "Unlockables", link: "/guide/unlockables" },
+            { text: "Variables", link: "/guide/variables" },
+            { text: "Expressions", link: "/guide/expressions" },
             { text: "Managed Text", link: "/guide/managed-text" },
             { text: "Localization", link: "/guide/localization" },
             { text: "Memory Management", link: "/guide/memory-management" },
@@ -61,12 +62,13 @@ export const ja: DefaultTheme.SidebarItem[] = [
         text: "基本",
         collapsed: true,
         items: [
-            { text: "紹介", link: "/ja/guide/" },
+            { text: "はじめに", link: "/ja/guide/" },
             { text: "互換性", link: "/ja/guide/compatibility" },
             { text: "スタートガイド", link: "/ja/guide/getting-started" },
             { text: "シナリオスクリプト", link: "/ja/guide/scenario-scripting" },
-            { text: "VS Code 拡張機能", link: "/ja/guide/ide-extension" },
+            { text: "VS Code拡張機能", link: "/ja/guide/ide-extension" },
             { text: "ストーリーエディター", link: "/ja/guide/editor" },
+            { text: "シーンレコーディング", link: "/ja/guide/scene-recording" },
             { text: "サンプル", link: "/ja/guide/samples" }
         ]
     },
@@ -74,7 +76,7 @@ export const ja: DefaultTheme.SidebarItem[] = [
         text: "開発者",
         collapsed: true,
         items: [
-            { text: "コンフィグレーション", link: "/ja/guide/configuration" },
+            { text: "構成", link: "/ja/guide/configuration" },
             { text: "テキストプリンター", link: "/ja/guide/text-printers" },
             { text: "キャラクター", link: "/ja/guide/characters" },
             { text: "背景", link: "/ja/guide/backgrounds" },
@@ -84,9 +86,9 @@ export const ja: DefaultTheme.SidebarItem[] = [
             { text: "選択肢", link: "/ja/guide/choices" },
             { text: "GUI", link: "/ja/guide/gui" },
             { text: "入力処理", link: "/ja/guide/input-processing" },
-            { text: "収集アイテム", link: "/ja/guide/unlockable-items" },
-            { text: "カスタム変数", link: "/ja/guide/custom-variables" },
-            { text: "スクリプト表記", link: "/ja/guide/script-expressions" },
+            { text: "アンロック要素", link: "/ja/guide/unlockables" },
+            { text: "変数", link: "/ja/guide/variables" },
+            { text: "式", link: "/ja/guide/expressions" },
             { text: "管理テキスト", link: "/ja/guide/managed-text" },
             { text: "ローカライズ", link: "/ja/guide/localization" },
             { text: "メモリ管理", link: "/ja/guide/memory-management" },
@@ -97,15 +99,15 @@ export const ja: DefaultTheme.SidebarItem[] = [
         text: "アドバンスド",
         collapsed: true,
         items: [
-            { text: "エンジンアーキテクチャー", link: "/ja/guide/engine-architecture" },
+            { text: "エンジンアーキテクチャ", link: "/ja/guide/engine-architecture" },
             { text: "エンジンサービス", link: "/ja/guide/engine-services" },
             { text: "カスタムコマンド", link: "/ja/guide/custom-commands" },
-            { text: "カスタムコンフィグレーション", link: "/ja/guide/custom-configuration" },
+            { text: "カスタム構成", link: "/ja/guide/custom-configuration" },
             { text: "カスタムアクターの実装", link: "/ja/guide/custom-actor-implementations" },
             { text: "カスタムアクターシェーダー", link: "/ja/guide/custom-actor-shader" },
             { text: "カスタムスクリプトコンパイラー", link: "/ja/guide/custom-compiler" },
             { text: "状態管理", link: "/ja/guide/state-management" },
-            { text: "インテグレーションの方法", link: "/ja/guide/integration-options" },
+            { text: "統合オプション", link: "/ja/guide/integration-options" },
             { text: "自動テスト", link: "/ja/guide/automated-testing" },
             { text: "カスタムビルド環境", link: "/ja/guide/custom-build-environment" }
         ]
@@ -123,14 +125,15 @@ export const zh: DefaultTheme.SidebarItem[] = [
             { text: "剧本脚本", link: "/zh/guide/scenario-scripting" },
             { text: "VS Code 扩展", link: "/zh/guide/ide-extension" },
             { text: "故事编辑器", link: "/zh/guide/editor" },
-            { text: "示例资源", link: "/zh/guide/samples" }
+            { text: "场景录制", link: "/zh/guide/scene-recording" },
+            { text: "示例", link: "/zh/guide/samples" }
         ]
     },
     {
-        text: "开发",
+        text: "开发者",
         collapsed: true,
         items: [
-            { text: "属性配置", link: "/zh/guide/configuration" },
+            { text: "配置", link: "/zh/guide/configuration" },
             { text: "文本打印机", link: "/zh/guide/text-printers" },
             { text: "角色", link: "/zh/guide/characters" },
             { text: "背景", link: "/zh/guide/backgrounds" },
@@ -140,9 +143,9 @@ export const zh: DefaultTheme.SidebarItem[] = [
             { text: "选项", link: "/zh/guide/choices" },
             { text: "GUI", link: "/zh/guide/gui" },
             { text: "输入处理", link: "/zh/guide/input-processing" },
-            { text: "可解锁物件", link: "/zh/guide/unlockable-items" },
-            { text: "自定义变量", link: "/zh/guide/custom-variables" },
-            { text: "脚本表达式", link: "/zh/guide/script-expressions" },
+            { text: "可解锁内容", link: "/zh/guide/unlockables" },
+            { text: "变量", link: "/zh/guide/variables" },
+            { text: "表达式", link: "/zh/guide/expressions" },
             { text: "管理文本", link: "/zh/guide/managed-text" },
             { text: "本地化", link: "/zh/guide/localization" },
             { text: "内存管理", link: "/zh/guide/memory-management" },
@@ -157,65 +160,13 @@ export const zh: DefaultTheme.SidebarItem[] = [
             { text: "引擎服务", link: "/zh/guide/engine-services" },
             { text: "自定义命令", link: "/zh/guide/custom-commands" },
             { text: "自定义配置", link: "/zh/guide/custom-configuration" },
-            { text: "自定义演出元素实现", link: "/zh/guide/custom-actor-implementations" },
-            { text: "自定义演出元素着色器", link: "/zh/guide/custom-actor-shader" },
-            { text: "自定义演出脚本编译器", link: "/zh/guide/custom-compiler" },
+            { text: "自定义 Actor 实现", link: "/zh/guide/custom-actor-implementations" },
+            { text: "自定义 Actor 着色器", link: "/zh/guide/custom-actor-shader" },
+            { text: "自定义脚本编译器", link: "/zh/guide/custom-compiler" },
             { text: "状态管理", link: "/zh/guide/state-management" },
             { text: "集成选项", link: "/zh/guide/integration-options" },
             { text: "自动化测试", link: "/zh/guide/automated-testing" },
             { text: "自定义构建环境", link: "/zh/guide/custom-build-environment" }
-        ]
-    }
-];
-
-export const ru: DefaultTheme.SidebarItem[] = [
-    {
-        text: "Руководство",
-        collapsed: true,
-        items: [
-            { text: "Введение", link: "/ru/guide/" },
-            { text: "Совместимость", link: "/ru/guide/compatibility" },
-            { text: "Начало работы", link: "/ru/guide/getting-started" },
-            { text: "Конфигурация", link: "/ru/guide/configuration" },
-            { text: "Сценарии Naninovel", link: "/ru/guide/scenario-scripting" },
-            { text: "Расширение для IDE", link: "/ru/guide/ide-extension" },
-            { text: "Текстовые принтеры", link: "/ru/guide/text-printers" },
-            { text: "Персонажи", link: "/ru/guide/characters" },
-            { text: "Фоны", link: "/ru/guide/backgrounds" },
-            { text: "Эффекты переходов", link: "/ru/guide/transition-effects" },
-            { text: "Спецэффекты", link: "/ru/guide/special-effects" },
-            { text: "Аудио", link: "/ru/guide/audio" },
-            { text: "Озвучивание", link: "/ru/guide/voicing" },
-            { text: "Видеоролики", link: "/ru/guide/movies" },
-            { text: "Выборы", link: "/ru/guide/choices" },
-            { text: "Пользовательский интерфейс", link: "/ru/guide/gui" },
-            { text: "Система сохранений-загрузок", link: "/ru/guide/save-load-system" },
-            { text: "Настройки игры", link: "/ru/guide/game-settings" },
-            { text: "Обработка ввода", link: "/ru/guide/input-processing" },
-            { text: "Разблокируемые элементы", link: "/ru/guide/unlockable-items" },
-            { text: "Пользовательские переменные", link: "/ru/guide/custom-variables" },
-            { text: "Выражения сценария", link: "/ru/guide/script-expressions" },
-            { text: "Управляемый текст", link: "/ru/guide/managed-text" },
-            { text: "Локализация", link: "/ru/guide/localization" },
-            { text: "Провайдеры ресурсов", link: "/ru/guide/resource-providers" },
-            { text: "Моддинг сообщества", link: "/ru/guide/community-modding" },
-            { text: "Консоль разработчика", link: "/ru/guide/development-console" }
-        ]
-    },
-    {
-        text: "Программирование",
-        collapsed: true,
-        items: [
-            { text: "Архитектура движка", link: "/ru/guide/engine-architecture" },
-            { text: "Сервисы движка", link: "/ru/guide/engine-services" },
-            { text: "Пользовательские команды", link: "/ru/guide/custom-commands" },
-            { text: "Пользовательская конфигурация", link: "/ru/guide/custom-configuration" },
-            { text: "Пользовательские реализации акторов", link: "/ru/guide/custom-actor-implementations" },
-            { text: "Пользовательские шейдеры акторов", link: "/ru/guide/custom-actor-shader" },
-            { text: "Custom Script Compiler", link: "/ru/guide/custom-compiler" },
-            { text: "Управление состоянием", link: "/ru/guide/state-management" },
-            { text: "Варианты интеграции", link: "/ru/guide/integration-options" },
-            { text: "Пользовательская cреда cборки", link: "/ru/guide/custom-build-environment" }
         ]
     }
 ];

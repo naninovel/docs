@@ -2,29 +2,29 @@
 
 Naninovelが実行時に生成および使用するすべての永続データは、次の3つのカテゴリに分類されます。
 
-- ゲームの状態
+- ゲーム状態
 - グローバル状態
 - ユーザー設定
 
 データはJSON形式にシリアル化され、プラットフォーム固有の [永続データディレクトリ](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html) の下にバイナリ `.nson`（デフォルト）またはテキスト `.json` セーブスロットファイルとして保存されます。WebGLでは、最新のブラウザーのセキュリティポリシーにより、シリアル化されたデータは代わりに [IndexedDB](https://en.wikipedia.org/wiki/Indexed_Database_API) に保存されます。
 
-シリアル化の動作は、ゲームのセーブ、グローバル状態、およびユーザー設定に対して独立してシリアル化ハンドラーによって制御されます。デフォルトでは、ユニバーサルシリアル化ハンドラーが使用されます。ほとんどの場合、非同期の [System.IO](https://docs.microsoft.com/en-us/dotnet/api/system.io) を使用して、ローカルファイルシステムにスロットファイルを読み書きします。ただし、一部のプラットフォーム（コンソールなど）では、.NET IO APIが使用できないため、ユニバーサルハンドラーはUnityのクロスプラットフォーム [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html) にフォールバックします。
+ゲームのセーブ、グローバル状態、ユーザー設定のシリアル化は、それぞれ独立したシリアル化ハンドラーが制御します。デフォルトでは、ユニバーサルシリアル化ハンドラーが使用されます。ほとんどの場合、非同期の [System.IO](https://docs.microsoft.com/en-us/dotnet/api/system.io) を使用して、ローカルファイルシステム内のスロットファイルを読み書きします。ただし、一部のプラットフォーム（ゲームコンソールなど）では、.NET IO APIが使用できないため、ユニバーサルハンドラーはUnityのクロスプラットフォーム [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html) にフォールバックします。
 
 シリアル化ハンドラー、セーブフォルダーへのパス、許可されるセーブスロットの最大数、およびその他の関連パラメーターは、状態構成メニューから変更できます。
 
 ![](https://i.gyazo.com/d1e5cfd136544f2c1b74966e3fd1bb45.png)
 
-## ゲームの状態
+## ゲーム状態
 
-ゲームの状態は、ゲームのセーブスロットごとに異なるデータであり、プレイヤーの進行状況に関連するエンジンサービスやその他のオブジェクトの状態を記述します。例としては、現在再生中のシナリオスクリプトとスクリプト内の再生されたスクリプトコマンドのインデックス、現在表示されているキャラクターとそのシーン上の位置、現在再生中の背景音楽トラック名とその音量などがあります。
+ゲーム状態は、ゲームのセーブスロットごとに異なるデータであり、プレイヤーの進行状況に関連するエンジンサービスやその他のオブジェクトの状態を記述します。例としては、現在再生中のシナリオスクリプトとそのスクリプト内で再生されたスクリプトコマンドのインデックス、現在表示されているキャラクターとそのシーン上の位置、現在再生中の背景音楽トラック名とその音量などがあります。
 
-現在のゲーム状態を特定のセーブスロットに保存またはロードするには、次のように `IStateManager` エンジンサービスを使用します。
+現在のゲーム状態を特定のセーブスロットにセーブする、またはセーブスロットからロードするには、次のように `IStateManager` エンジンサービスを使用します。
 
-```csharp
+```cs
 // 状態マネージャーのインスタンスを取得します。
 var stateManager = Engine.GetService<IStateManager>();
 
-// 現在のゲームセッションを `mySaveSlot` スロットに保存します。
+// 現在のゲームセッションを `mySaveSlot` スロットにセーブします。
 await stateManager.SaveGame("mySaveSlot");
 // `mySaveSlot` スロットからゲームセッションをロードします。
 await stateManager.LoadGame("mySaveSlot");
@@ -38,31 +38,79 @@ await stateManager.QuickLoad();
 
 ## グローバル状態
 
-一部のデータは、ゲームセッション全体で永続的である必要があります。たとえば、「既読テキストのスキップ」機能では、どのシナリオスクリプトコマンドが少なくとも1回実行されたか（つまり、プレイヤーがすでに「見た」か）をエンジンが保存する必要があります。このようなデータは単一の「グローバル」セーブスロットに保存され、ゲームのセーブ・ロード操作には依存しません。
+一部のデータは、ゲームセッションをまたいで保持される必要があります。たとえば、「Skip Read Text」機能では、どのシナリオスクリプトコマンドが少なくとも1回実行されたか（つまり、プレイヤーがすでに「見た」か）をエンジンが保存する必要があります。このようなデータは単一の「グローバル」セーブスロットに保存され、ゲームのセーブ・ロード操作には依存しません。
 
 グローバル状態は、エンジンの初期化時に自動的にロードされます。`IStateManager` を使用して、いつでもグローバル状態を保存できます。
 
-```csharp
-await stateManager.SaveGlobalState();
+```cs
+await stateManager.SaveGlobal();
 ```
 
 ## ユーザー設定
 
-グローバル状態と同様に、ユーザー設定データ（ディスプレイ解像度、言語、音量など）は単一のセーブスロットに保存されますが、デフォルトでは扱いが異なります。生成されたセーブファイルは「Saves」フォルダーの外に配置され、ユーザーが希望する場合に値を変更できるように読み取り可能な形式でフォーマットされます。
+言語、音量、テキスト速度などのユーザー設定は、グローバル状態と同様に単一のセーブスロットに保存されます。設定ファイルは、プレイヤーが希望する場合に値を変更できるように、`Binary Save Files` が有効な場合でも常にテキスト `.json` として保存されます。
 
 ユーザー設定は、エンジンの初期化時に自動的にロードされます。`IStateManager` を使用して、いつでも設定を保存できます。
 
-```csharp
+```cs
 await stateManager.SaveSettings();
 ```
 
-## カスタムステート
+## セーブファイル
 
-カスタムオブジェクトの状態処理を `IStateManager` に委任できるため、プレイヤーが保存するときにすべてのエンジンのデータとともにセーブスロットにシリアル化され、ゲームがロードされたときに逆シリアル化されます。組み込みの状態関連機能（ロールバックなど）も、カスタム状態でそのまま機能します。
+ファイルシステムにアクセスできるプラットフォームでユニバーサルシリアル化ハンドラーが使用される場合、すべての状態はUnityの [永続データディレクトリ](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html) 下の「Saves」フォルダーに書き込まれます。たとえば、会社名が `Foo` でゲームタイトルが `Bar` の場合、パスは次のようになります。
+
+::: code-group
+
+```text [Windows]
+C:/Users/User/AppData/LocalLow/Foo/Bar/Saves
+```
+
+```text [macOS]
+~/Library/Application Support/unity.Foo.Bar/Saves
+```
+
+```text [Linux]
+~/.config/unity3d/Foo/Bar/Saves
+```
+
+```text [iOS]
+/var/mobile/Containers/Data/Application/<guid>/Documents/Saves
+```
+
+```text [Android]
+/storage/emulated/0/Android/data/<package>/files/Saves
+```
+
+:::
+
+フォルダーには次のファイルが含まれます。`###` はスロット番号です。
+
+| ファイル                | デフォルトの上限 | 内容                                 |
+|-------------------------|------------------|--------------------------------------|
+| `GameSave###.nson`      | 99               | セーブスロットのゲーム状態。         |
+| `GameQuickSave###.nson` | 18               | クイックセーブスロットのゲーム状態。 |
+| `GameAutoSave###.nson`  | 18               | オートセーブスロットのゲーム状態。   |
+| `GlobalSave.nson`       | 1                | グローバル状態。                     |
+| `Settings.json`         | 1                | ユーザー設定。                       |
+
+デフォルトのスロット上限では、フォルダーには最大137個のファイルが含まれます。ゲーム状態ファイルのサイズは、主にカメラ構成の `Thumbnail Resolution` と状態構成の `Saved Rollback Steps` によって決まります。
+
+`Binary Save Files` が無効な場合、ゲーム状態とグローバル状態のファイルの拡張子は `.nson` ではなく `.json` になります。フォルダー名、ファイル名、およびスロット上限は、状態構成で変更できます。
+
+Unityエディターでは、ファイルは代わりにNaninovelデータフォルダー（デフォルトでは `Assets/NaninovelData`）の `.nani/Transient/Saves` 下に保存されます。
+
+::: tip
+[Steam Auto-Cloud](https://partner.steamgames.com/doc/features/cloud#steam_auto-cloud) などのクラウドセーブサービスでは、「Saves」フォルダーのみを同期してください。永続データディレクトリ内のその他のファイルは、そのデバイスでのみ使用されるものです。`Settings.json` にはグラフィック品質や入力バインディングなどのデバイス固有のオプションが含まれるため、同期対象を `.nson` ファイルに限定することを検討してください。Steamworksのドキュメントには、Unityゲーム向けにパスを構成する [例](https://partner.steamgames.com/doc/features/cloud#example) があります。
+:::
+
+## カスタム状態
+
+カスタムオブジェクトの状態処理を `IStateManager` に委任すると、プレイヤーがセーブしたときにエンジンのすべてのデータとともにセーブスロットにシリアル化され、ゲームがロードされたときに逆シリアル化されるようになります。組み込みの状態関連機能（ロールバックなど）も、カスタム状態でそのまま機能します。
 
 次の例は、`MyCustomBehaviour` コンポーネントの状態処理の委任を示しています。
 
-```csharp
+```cs
 using UnityEngine;
 using Naninovel;
 
@@ -71,8 +119,8 @@ public class MyCustomBehaviour : MonoBehaviour
     [System.Serializable]
     private class GameState
     {
-    	public bool MyCustomBool;
-    	public string MyCustomString;
+        public bool MyCustomBool;
+        public string MyCustomString;
     }
 
     private bool myCustomBool;
@@ -117,23 +165,23 @@ public class MyCustomBehaviour : MonoBehaviour
 }
 ```
 
-ゲームの状態がロードされた後にカスタムオブジェクトが作成される場合は、`LastGameState` を使用して最後にロードされた状態にアクセスし、手動で逆シリアル化メソッドを呼び出します。
+ゲーム状態がロードされた後にカスタムオブジェクトが作成される場合は、`IStateManager.Game` を使用して最後にロードされた状態にアクセスし、手動で逆シリアル化メソッドを呼び出します。
 
-```csharp
+```cs
 private async void Start ()
 {
-    if (stateManager.LastGameState is { } state)
+    if (stateManager.Game is { } state)
         await DeserializeState(state);
 }
 ```
 
 ::: tip EXAMPLE
-カスタム構造体のリストを使用してインベントリUIのゲーム状態を保存・ロードするカスタム状態の使用に関するより高度な例は、[インベントリサンプル](/ja/guide/samples#インベントリ) にあります。具体的には、カスタム状態の逆シリアル化/シリアル化は `Scripts/Runtime/Inventory/UI/InventoryUI.cs` に実装されています。
+カスタム状態のより高度な使用例は、[インベントリサンプル](/ja/guide/samples#インベントリ) にあります。この例では、カスタム構造体のリストを使ってインベントリUIのゲーム状態をセーブ・ロードします。カスタム状態のシリアル化/逆シリアル化は `Scripts/Runtime/Inventory/UI/InventoryUI.cs` に実装されています。
 :::
 
-エンジンのグローバルおよび設定状態にアクセスして、カスタムデータを保存することもできます。ゲームセッションに固有であり、セーブ/ロードイベントのサブスクライブが必要なゲーム状態とは異なり、グローバルおよび設定状態オブジェクトはシングルトンであり、状態マネージャーのプロパティを介して直接アクセスできます。
+エンジンのグローバル状態および設定状態にアクセスして、カスタムデータをそれらと一緒に保存することもできます。ゲームセッションに固有であり、セーブ・ロードイベントのサブスクライブが必要なゲーム状態とは異なり、グローバル状態および設定状態のオブジェクトはシングルトンであり、状態マネージャーのプロパティを介して直接アクセスできます。
 
-```csharp
+```cs
 [System.Serializable]
 class MySettings
 {
@@ -148,20 +196,20 @@ class MyGlobal
 
 MySettings MySettings
 {
-    get => stateManager.SettingsState.GetState<MySettings>();
-    set => stateManager.SettingsState.SetState<MySettings>(value);
+    get => stateManager.Settings.GetState<MySettings>();
+    set => stateManager.Settings.SetState<MySettings>(value);
 }
 
 MyGlobal MyGlobal
 {
-    get => stateManager.GlobalState.GetState<MyGlobal>();
-    set => stateManager.GlobalState.SetState<MyGlobal>(value);
+    get => stateManager.Global.GetState<MyGlobal>();
+    set => stateManager.Global.SetState<MyGlobal>(value);
 }
 ```
 
-状態オブジェクトはタイプごとにインデックス付けされます。場合によっては、それぞれが独自の状態を持つ同じタイプの複数のオブジェクトインスタンスがあるかもしれません。`GetState` と `SetState` の両方のメソッドでは、そのようなオブジェクトを区別するためにオプションの `instanceId` 引数を指定できます。
+状態オブジェクトは型によってインデックス付けされます。場合によっては、同じ型のオブジェクトインスタンスが複数あり、それぞれが独自の状態を持つことがあります。`GetState` と `SetState` の両方のメソッドでは、そのようなオブジェクトを区別するためにオプションの `instanceId` 引数を指定できます。例：
 
-```csharp
+```cs
 [System.Serializable]
 class MonsterState
 {
@@ -174,15 +222,15 @@ var monster2 = stateMap.GetState<MonsterState>("2");
 
 ## カスタムシリアル化ハンドラー
 
-デフォルトでは、ユニバーサルシリアル化ハンドラーが選択されている場合、エンジンの状態（ゲームのセーブ、グローバル状態、設定）は、非同期 [System.IO](https://docs.microsoft.com/en-us/dotnet/api/system.io) を介して、または一部のプラットフォームのフォールバックとしてUnityのクロスプラットフォーム [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html) を使用してシリアル化されます。シリアル化シナリオをカスタマイズするには、カスタムハンドラーを使用します。
+デフォルトのユニバーサルシリアル化ハンドラーを使用する場合、エンジンの状態（ゲームのセーブ、グローバル状態、設定）は非同期 [System.IO](https://docs.microsoft.com/en-us/dotnet/api/system.io) でシリアル化されます。一部のプラットフォームでは、フォールバックとしてUnityのクロスプラットフォーム [PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html) を使用します。シリアル化の方法をカスタマイズするには、カスタムハンドラーを使用します。
 
 カスタムハンドラーを追加するには、ゲームのセーブスロット、グローバル状態、および設定に対してそれぞれ `ISaveSlotManager<GameStateMap>`、`ISaveSlotManager<GlobalStateMap>`、および `ISaveSlotManager<SettingsStateMap>` インターフェースを実装します（それぞれに独自の実装クラスが必要です）。
 
-実装には、`StateConfiguration` と `string` 引数を持つパブリックコンストラクタが必要です。1つ目は状態構成オブジェクトで、2つ目はセーブフォルダーへのパスです。必要に応じて、カスタム実装で引数を無視できます。
+実装には、`StateConfiguration` と `string` 引数を持つパブリックコンストラクターが必要です。1つ目は状態構成オブジェクトで、2つ目はセーブフォルダーへのパスです。必要に応じて、カスタム実装で引数を無視できます。
 
 以下は、そのメソッドのいずれかが呼び出されたときにログを記録するだけのカスタム設定シリアル化ハンドラーの例です。
 
-```csharp
+```cs
 using Naninovel;
 using System;
 using UnityEngine;
