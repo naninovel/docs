@@ -14,10 +14,6 @@
 Unityは [ゲームコンソール](https://unity.com/how-to/develop-console-video-games-unity)（PlayStation、Xbox、Switch）をサポートしていますが、小規模な開発者にとってはプロセスが困難な場合があります。パブリッシングパートナーをお探しの場合は、Naninovelプロジェクトを幅広いプラットフォームに移植してきた豊富な実績を持つ [Sometimes You](https://porting.games) をお勧めします。
 :::
 
-## レンダーパイプライン
-
-Universal Render Pipeline（URP）と従来の組み込みレンダーパイプライン（BiRP）の両方が完全にサポートされています。High Definition Render Pipeline（HDRP）は積極的にテストされておらず、推奨されません。ほとんどのNaninovel機能はHDRPで動作しますが、[@trans]、[@glitch]、[@bokeh] コマンドなどの一部のレンダリング固有の機能は、HDRPではそのままでは動作しない場合があります。
-
 ## GUI
 
 UI Toolkitは [アダプター](/ja/guide/gui#ui-toolkit) を介して使用できますが、推奨されておらず、組み込みUIシステムではサポートされていません。すべての組み込みUIと基盤となるスクリプトは、Unityのデフォルトの [uGUIシステム](https://docs.unity3d.com/Packages/com.unity.ugui@latest) を使用して作成されています。すべてのテキストは、組み込みの [TextMesh Pro](https://docs.unity3d.com/Manual/com.unity.textmeshpro.html) コンポーネントに基づいています。

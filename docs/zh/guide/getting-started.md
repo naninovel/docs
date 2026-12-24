@@ -14,9 +14,7 @@ Naninovel 是 [Unity 游戏引擎](https://unity.com) 的扩展，因此强烈�
 
 ## 创建 Unity 项目
 
-创建项目时，建议选择基于**通用渲染管线**（URP）的 Universal 2D 或 Universal 3D 模板。旧版内置渲染管线（BiRP）也能使用，但 Unity 已不再积极维护，预计今后会弃用。不建议使用高清渲染管线（HDRP）：虽然通常能运行，但部分渲染功能可能无法直接兼容。
-
-选择 2D 还是 3D 取决于您正在构建的游戏风格。对于大多数标准视觉小说，我们建议选择 2D，这样图像将默认作为精灵资产导入，您无需手动调整导入设置。您可以稍后在 [项目设置](https://docs.unity3d.com/Manual/2DAnd3DModeSettings.html) 中更改编辑器行为模式。
+创建项目时，请根据游戏风格选择 2D 或 3D 模板。对于大多数常规视觉小说，我们建议选择 2D。这样，图像会默认作为精灵导入，您无需手动调整导入设置。您可以稍后在 [项目设置](https://docs.unity3d.com/Manual/2DAnd3DModeSettings.html) 中更改编辑器行为模式。
 
 ![](https://i.gyazo.com/b1b89ad23fbeffff3d03cf7dcf25cab1.png)
 

@@ -14,10 +14,6 @@
 虽然 Unity [支持游戏主机](https://unity.com/how-to/develop-console-video-games-unity)（PlayStation、Xbox、Switch），但对于中小型开发人员而言，这一过程可能会较为困难。如果您正在寻找发行合作伙伴，[呐呐呐制作组](https://nanana.cn/) 亦向国内 Naninovel 用户提供安卓、iOS、Xbox 主机等平台的 [游戏移植服务](https://nanana.cn/article/contact)。
 :::
 
-## 渲染管线
-
-完全支持通用渲染管线（URP）和旧版内置渲染管线（BiRP）。高清渲染管线（HDRP）未经积极测试，不建议使用。虽然大多数 Naninovel 功能可以在 HDRP 下工作，但某些特定于渲染的功能——例如 [@trans]、[@glitch] 和 [@bokeh] 命令——可能无法在 HDRP 下开箱即用。
-
 ## GUI
 
 UI Toolkit 可以通过 [适配器](/zh/guide/gui#ui-toolkit) 使用，但不建议这样做，并且内置 UI 系统不支持它。所有内置 UI 和底层脚本均使用 Unity 的默认 [uGUI 系统](https://docs.unity3d.com/Packages/com.unity.ugui@latest) 编写。所有文本均基于内置的 [TextMesh Pro](https://docs.unity3d.com/Manual/com.unity.textmeshpro.html) 组件。

@@ -14,10 +14,6 @@ The runtime doesn't use any platform-specific APIs, precompiled native libraries
 While Unity [supports game consoles](https://unity.com/how-to/develop-console-video-games-unity) (PlayStation, Xbox, Switch), the process can be challenging for smaller developers. If you're looking for a publishing partner, we recommend [Sometimes You](https://porting.games), which has a strong track record of bringing Naninovel projects to a wide range of platforms.
 :::
 
-## Render Pipelines
-
-Both the Universal Render Pipeline (URP) and the legacy built-in render pipeline (BiRP) are fully supported. The High Definition Render Pipeline (HDRP) is not actively tested and is not recommended. While most Naninovel features will work with HDRP, some rendering-specific features — such as the [@trans], [@glitch] and [@bokeh] commands — may not work under HDRP out of the box.
-
 ## GUI
 
 UI Toolkit can be used with [an adapter](/guide/gui#ui-toolkit), but it is not recommended and is not supported by the built-in UI system. All built-in UIs and the underlying scripts are authored using Unity's default [uGUI system](https://docs.unity3d.com/Packages/com.unity.ugui@latest). All the text is based on the built-in [TextMesh Pro](https://docs.unity3d.com/Manual/com.unity.textmeshpro.html) component.
