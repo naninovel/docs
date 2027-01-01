@@ -1,3 +1,4 @@
+// @ts-expect-error markdown-it-container ships without type declarations.
 import container from "markdown-it-container";
 import type { MarkdownEnv, MarkdownRenderer } from "vitepress";
 import { containers } from "../l10n/locales";
