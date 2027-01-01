@@ -3,11 +3,11 @@
         "module": "esnext",
         "target": "esnext",
         "moduleResolution": "bundler",
-        "esModuleInterop": true,
+        "types": ["vite/client"],
         "resolveJsonModule": true,
         "strict": true,
         "skipLibCheck": true,
         "noEmit": true
     },
-    "include": ["docs/.vitepress"]
+    "include": ["docs/.vitepress/**/*.ts"]
 }
